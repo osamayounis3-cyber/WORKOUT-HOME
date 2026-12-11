@@ -201,7 +201,6 @@ body[data-v=guide] #pg,body[data-v=build] #pg,body[data-v=guide] #meta,body[data
 .only input{width:20px;height:20px;accent-color:#2f3b24}
 .grp-h{margin-top:22px;background:#2f3b24;color:#f2f4ea;border-radius:16px 16px 0 0;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .grp-h h3{margin:0;font-size:22px;font-weight:900}.grp-h span{opacity:.8;font-size:14px}
-.grp-h{align-items:center}.grp-h .mi{background:#f2f4ea;border-radius:10px;padding:3px;flex:none}.dli .mi{background:#f2f4ea;border-radius:8px;padding:2px;display:block}
 .gcards{list-style:none;margin:0;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;background:light-dark(#eef0e6,#141a12);border:2px solid #2f3b24;border-top:0;border-radius:0 0 16px 16px}
 .card.off{opacity:.45}
 .card .need{font-size:12px;color:var(--mute);padding:0 10px 8px}
@@ -269,7 +268,7 @@ dialog::backdrop{background:#0008}
   <div class="bres" id="bres"></div>
   <div id="b30"></div>
 </div>
-<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><span id="dlgI" class="dli"></span><div style="flex:1"><h3 id="dlgT"></h3><small id="dlgE"></small></div><button id="dlgX" aria-label="قفل">×</button></div><div class="db" id="dlgB"></div></dialog>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><div><h3 id="dlgT"></h3><small id="dlgE"></small></div><button id="dlgX" aria-label="قفل">×</button></div><div class="db" id="dlgB"></div></dialog>
 </div>
 
 <script>
@@ -369,67 +368,24 @@ function cap(x1,y1,x2,y2,w1,w2,back,hot){
 const blob=(x,y,r,back,hot)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${hot?(back?'var(--mu2)':'var(--mu)'):(back?'var(--sk2)':'var(--sk)')}" stroke="var(--ol)" stroke-width="1.4"/><circle cx="${(x-r*.35).toFixed(1)}" cy="${(y-r*.35).toFixed(1)}" r="${(r*.35).toFixed(1)}" fill="${hot?'var(--muh)':'var(--skh)'}" opacity="${back?.3:.6}"/>`;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const shorts=(x1,y1,x2,y2,w1,w2,back,hot)=>hot?cap(x1,y1,x2,y2,w1,w2,back,1):cap(x1,y1,x2,y2,w1,w2,back,0).replace(/fill="[^"]+"/,`fill="${back?'#15181d':'#262a31'}"`).replace(/stroke="var\(--sk[h]?\)"|stroke="var\(--skh\)"/,'stroke="#4a505a"');
-function leg(h,k,f,back,M,noS){
+function leg(h,k,f,back,M){
   const cx=lerp(k[0],f[0],.3),cy=lerp(k[1],f[1],.3),fx=f[0]>h[0]+30||f[0]<h[0]-30?(f[0]>h[0]?-1:1):1;
   const sx=lerp(h[0],k[0],.42),sy=lerp(h[1],k[1],.42);
-  return cap(h[0],h[1],k[0],k[1],21,13,back,M('legs'))+cap(k[0],k[1],cx,cy,13,15,back,M('calves'))+cap(cx,cy,f[0],f[1],15,8,back,M('calves'))+cap(f[0],f[1],f[0]+9*fx,f[1]+2,8,6,back,0)+(noS?'':shorts(h[0],h[1],sx,sy,23,20,back,M('glutes')));
+  return cap(h[0],h[1],k[0],k[1],21,13,back,M('legs'))+cap(k[0],k[1],cx,cy,13,15,back,M('calves'))+cap(cx,cy,f[0],f[1],15,8,back,M('calves'))+cap(f[0],f[1],f[0]+9*fx,f[1]+2,8,6,back,0)+shorts(h[0],h[1],sx,sy,23,20,back,M('glutes'));
 }
 function arm(s,e,h,back,M){
   return cap(e[0],e[1],h[0],h[1],10,7,back,M('arms')&&0)+cap(s[0],s[1],e[0],e[1],13,10,back,M('arms'))+blob(s[0],s[1],8.5,back,M('sh'));
 }
-/* وضعيات من قدام: الكتف عريض والوسط ضيق، والدراع طالع من طرف الكتف */
-const FRONT=new Set(['stand','breath','march','arms','sway','knees','jacks','step','lat','rear','sp','hang','side','neck','kneeR','neg']);
-const F1=v=>v.toFixed(1);
-function poly(pts,fill,hot){return `<path d="M${pts.map(q=>F1(q[0])+' '+F1(q[1])).join('L')}Z" fill="${fill}" stroke="var(--ol)" stroke-width="1.4" stroke-linejoin="round"${hot?'':''}/>`}
-const sk=(hot,back)=>hot?(back?'var(--mu2)':'var(--mu)'):(back?'var(--sk2)':'var(--sk)');
-function torsoFront(nk,hp,M){
-  const dx=hp[0]-nk[0],dy=hp[1]-nk[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux,at=(t,w)=>[nk[0]+dx*t+px*w,nk[1]+dy*t+py*w];
-  const sh=Math.min(21,L*.45),ch=M('chest'),co=M('core'),bk=M('back');
-  let o=poly([at(-.02,-sh),at(-.02,sh),at(.42,sh*.82),at(.42,-sh*.82)],sk(ch||bk,0))
-    +poly([at(.4,-sh*.82),at(.4,sh*.82),at(1,sh*.62),at(1,-sh*.62)],sk(co,0));
-  if(bk)o+=poly([at(.12,-sh),at(.55,-sh*.72),at(.2,-sh*.6)],'var(--mu2)')+poly([at(.12,sh),at(.55,sh*.72),at(.2,sh*.6)],'var(--mu2)');
-  const c=at(.36,0),pl=at(.36,-sh*.8),pr=at(.36,sh*.8),tp=at(.06,0);
-  o+=`<path d="M${F1(pl[0])} ${F1(pl[1])}Q${F1(c[0]-px*4)} ${F1(c[1]-py*4+4)} ${F1(c[0])} ${F1(c[1])}Q${F1(c[0]+px*4)} ${F1(c[1]+py*4+4)} ${F1(pr[0])} ${F1(pr[1])}M${F1(tp[0])} ${F1(tp[1])}L${F1(c[0])} ${F1(c[1])}" fill="none" stroke="var(--ol)" stroke-width="1" opacity=".55"/>`;
-  for(const t of [.55,.7,.85]){const a=at(t,-sh*.45),b=at(t,sh*.45);o+=`<line x1="${F1(a[0])}" y1="${F1(a[1])}" x2="${F1(b[0])}" y2="${F1(b[1])}" stroke="var(--ol)" stroke-width="1" opacity=".45"/>`}
-  const m1=at(.45,0),m2=at(.98,0);o+=`<line x1="${F1(m1[0])}" y1="${F1(m1[1])}" x2="${F1(m2[0])}" y2="${F1(m2[1])}" stroke="var(--ol)" stroke-width="1" opacity=".45"/>`;
-  const hl=at(.15,-sh*.55),hl2=at(.32,-sh*.55);o+=`<line x1="${F1(hl[0])}" y1="${F1(hl[1])}" x2="${F1(hl2[0])}" y2="${F1(hl2[1])}" stroke="${ch?'var(--muh)':'var(--skh)'}" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
-  return {svg:o,sL:at(.04,-sh),sR:at(.04,sh),hL:at(1,-sh*.45),hR:at(1,sh*.45),shorts:poly([at(.93,-sh*.66),at(.93,sh*.66),at(1.18,sh*.82),at(1.36,sh*.78),at(1.3,sh*.06),at(1.3,-sh*.06),at(1.36,-sh*.78),at(1.18,-sh*.82)],M('glutes')?'var(--mu)':'#262a31')};
-}
-function torsoSide(nk,hp,M){
-  const mx=lerp(nk[0],hp[0],.5),my=lerp(nk[1],hp[1],.5),dx=hp[0]-nk[0],dy=hp[1]-nk[1],L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L;
-  let o=cap(mx,my,hp[0],hp[1],22,24,0,M('core'))+cap(nk[0],nk[1],mx,my,30,24,0,M('chest')||M('back'));
-  /* خط الصدر من قدام */
-  const s=[-1,1].map(sg=>[lerp(nk[0],hp[0],.18)+px*sg*12,lerp(nk[1],hp[1],.18)+py*sg*12]),e=[-1,1].map(sg=>[lerp(nk[0],hp[0],.42)+px*sg*10,lerp(nk[1],hp[1],.42)+py*sg*10]);
-  const fr=hp[0]>=nk[0]?0:1;o+=`<line x1="${F1(s[fr][0])}" y1="${F1(s[fr][1])}" x2="${F1(e[fr][0])}" y2="${F1(e[fr][1])}" stroke="var(--ol)" stroke-width="1" opacity=".4"/>`;
-  return {svg:o,sL:nk,sR:nk,hL:hp,hR:hp,shorts:(M('glutes')?blob(hp[0],hp[1],12.5,0,1):`<circle cx="${F1(hp[0])}" cy="${F1(hp[1])}" r="12.5" fill="#262a31" stroke="var(--ol)" stroke-width="1.4"/>`)};
-}
 function manSVG(key,ph,mus){
   const A=AN[key]||AN.stand,p=pose(key,ph),M=m=>mus.includes(m),P=i=>[p[i],p[i+1]];
-  const nk=P(2),hp=P(4),hd=P(0),fr=FRONT.has(key),T=fr?torsoFront(nk,hp,M):torsoSide(nk,hp,M);
-  const side=(pt,a,b)=>((pt[0]<nk[0])===(a[0]<b[0]))?a:b;
-  const kL=P(6),kR=P(10),eL=P(14),eR=P(18);
-  const hipL=fr?side(kL,T.hL,T.hR):hp,hipR=fr?side(kR,T.hL,T.hR):hp,shL=fr?side(eL,T.sL,T.sR):nk,shR=fr?side(eR,T.sL,T.sR):nk;
-  const sft=(pt,sh)=>fr?[pt[0]+(sh[0]-nk[0])*.7,pt[1]+(sh[1]-nk[1])*.7]:pt;
-  const eL2=sft(eL,shL),aL2=sft(P(16),shL),eR2=sft(eR,shR),aR2=sft(P(20),shR);
-  return leg(hipL,kL,P(8),1,M,fr)+arm(shL,eL2,aL2,1,M)+
-    cap(nk[0],nk[1],hd[0],hd[1],10,9,0,0)+T.svg+(fr?'':T.shorts)+
-    leg(hipR,kR,P(12),0,M,fr)+(fr?T.shorts:'')+arm(shR,eR2,aR2,0,M)+
-    `<circle cx="${hd[0]}" cy="${hd[1]}" r="12" fill="url(#hd)" stroke="var(--ol)" stroke-width="1.4"/><path d="M${F1(hd[0]-11.5)} ${F1(hd[1]-2)}a12 12 0 0 1 23 0q-11.5 -6 -23 0z" fill="#3b3f46"/>`+
-    (A.db===2?DB(aL2[0],aL2[1]):'')+(A.db?DB(aR2[0],aR2[1]):'');
-}
-/* أيقونة العضلات (جسم صغير من قدام والعضلة الشغالة بالأخضر) */
-function musIcon(ms,size){
-  const g=k=>ms.includes(k)?'#2ecc71':'light-dark(#d9dde2,#5b6371)',ol='light-dark(#7b838f,#20252d)',c=(x1,y1,x2,y2,w,f)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ol}" stroke-width="${w+1.6}" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${f}" stroke-width="${w}" stroke-linecap="round"/>`;
-  return `<svg class="mi" viewBox="0 0 60 100" width="${size||40}" height="${(size||40)*5/3}" aria-hidden="true">
-  ${c(25,60,24,76,8,g('legs'))}${c(35,60,36,76,8,g('legs'))}${c(24,79,24,94,6,g('calves'))}${c(36,79,36,94,6,g('calves'))}
-  ${c(13,28,11,42,5.5,g('arms'))}${c(47,28,49,42,5.5,g('arms'))}${c(11,44,10,55,4.5,g('none'))}${c(49,44,50,55,4.5,g('none'))}
-  <path d="M18 22H42L40 50H20Z" fill="${g('none')}" stroke="${ol}" stroke-width="1"/>
-  <path d="M18 24L22 46L20 47Z M42 24L38 46L40 47Z" fill="${g('back')}" stroke="${ol}" stroke-width=".8"/>
-  <rect x="19.5" y="23" width="10" height="10" rx="3" fill="${g('chest')}" stroke="${ol}" stroke-width=".8"/><rect x="30.5" y="23" width="10" height="10" rx="3" fill="${g('chest')}" stroke="${ol}" stroke-width=".8"/>
-  <rect x="24" y="34" width="12" height="15" rx="2" fill="${g('core')}" stroke="${ol}" stroke-width=".8"/><path d="M24 39H36M24 44H36M30 34V49" stroke="${ol}" stroke-width=".6"/>
-  <circle cx="16" cy="25" r="4.5" fill="${g('sh')}" stroke="${ol}" stroke-width=".8"/><circle cx="44" cy="25" r="4.5" fill="${g('sh')}" stroke="${ol}" stroke-width=".8"/>
-  <path d="M20 50H40L41 59H19Z" fill="${ms.includes('glutes')?'#2ecc71':'#2b2f36'}" stroke="${ol}" stroke-width=".8"/>
-  <rect x="27" y="15" width="6" height="7" fill="${g('none')}"/><circle cx="30" cy="10" r="6" fill="${g('none')}" stroke="${ol}" stroke-width="1"/></svg>`;
+  const nk=P(2),hp=P(4),hd=P(0),mx=lerp(nk[0],hp[0],.5),my=lerp(nk[1],hp[1],.5);
+  return leg(hp,P(6),P(8),1,M)+arm(nk,P(14),P(16),1,M)+
+    cap(nk[0],nk[1],hd[0],hd[1],9,9,0,0)+
+    cap(mx,my,hp[0],hp[1],22,24,0,M('core'))+cap(nk[0],nk[1],mx,my,30,24,0,M('chest')||M('back'))+
+    (M('glutes')?blob(hp[0],hp[1],12.5,0,1):`<circle cx="${hp[0].toFixed(1)}" cy="${hp[1].toFixed(1)}" r="12.5" fill="#262a31" stroke="var(--ol)" stroke-width="1.4"/>`)+
+    leg(hp,P(10),P(12),0,M)+arm(nk,P(18),P(20),0,M)+
+    `<circle cx="${hd[0]}" cy="${hd[1]}" r="12.5" fill="url(#hd)" stroke="var(--ol)" stroke-width="1.4"/><path d="M${(hd[0]-12).toFixed(1)} ${(hd[1]-2).toFixed(1)}a12.5 12.5 0 0 1 24 0q-12 -7 -24 0z" fill="#3b3f46"/>`+
+    (A.db===2?DB(p[16],p[17]):'')+(A.db?DB(p[20],p[21]):'');
 }
 function drawMan(key,ph){
   const A=AN[key]||AN.stand;
@@ -652,7 +608,6 @@ const EXR=[
 ['jsq','سكوات بنطة','Jump Squats','cardio','jsq','السمانة',[],3,'10–12',45,['انزل سكوات','انط لفوق بكل قوتك','انزل على أطراف صوابعك برفق وكمّل'],['تنزل على رجل مفرودة'],'لو وزنك عالي: سكوات سريع من غير نط'],
 ['walk','مشي بميل على التريدميل','Incline Treadmill Walk','cardio','walk','السمانة',[['tm']],1,'10–20 دقيقة',0,['ارفع الميل لـ 6–10%','امشي بسرعة حوالي 5–5.5 كم/س','حاول ماتمسكش في الجوانب'],['تمسك في الجوانب طول الوقت فالمجهود يقل'],'',1]
 ];
-const GRM={chest:['chest'],back:['back'],sh:['sh'],arms:['arms'],abs:['core'],legs:['legs','glutes','calves'],cardio:['legs','core','sh','chest']};
 const EX=EXR.map(r=>({id:r[0],n:r[1],en:r[2],g:r[3],a:r[4],sec:r[5],need:r[6],sets:r[7],reps:r[8],rest:r[9],steps:r[10],bad:r[11],alt:r[12]||'',t:!!r[13]}));
 const EXI=Object.fromEntries(EX.map(e=>[e.id,e]));
 let TS=new Set(['db','bench','bar','tm','chair','towel','mat']),gsel='all',onlyMine=true,bgoal='loss',bdays=5;
@@ -674,7 +629,7 @@ function drawGuide(){
   for(const [g,[ar,en]] of Object.entries(GR)){
     if(gsel!=='all'&&gsel!==g)continue;
     const list=EX.filter(e=>e.g===g&&(!onlyMine||canDo(e)));
-    h+=`<div class="grp-h"><div><h3>${esc(ar)}</h3><span>${esc(en)} · ${list.length} تمارين</span></div>${musIcon(GRM[g],34)}</div><ul class="gcards">`;
+    h+=`<div class="grp-h"><h3>${esc(ar)}</h3><span>${esc(en)} · ${list.length} تمارين</span></div><ul class="gcards">`;
     h+=list.length?list.map((e,k)=>`<li class="card${canDo(e)?'':' off'}" tabindex="0" data-x="${e.id}"><div class="ch"><i>${k+1}</i><b>${esc(e.n)}</b></div>${FIG(e.a,(MUS[e.a]||''))}<div class="cf"><b>${e.t?esc(e.reps):e.sets+' × '+esc(e.reps)}</b><span>${esc(musTxt(e))}</span></div><div class="need">${esc(needTxt(e))}</div></li>`).join(''):`<li class="empty">مفيش تمارين هنا بالأدوات اللي اخترتها. علّم على أداة زيادة فوق.</li>`;
     h+='</ul>';
   }
@@ -683,7 +638,7 @@ function drawGuide(){
 }
 function openEx(id){
   const e=EXI[id];if(!e)return;const A=AN[e.a]||AN.stand,n=A.f.length;
-  $('dlgT').textContent=e.n;$('dlgE').textContent=e.en;$('dlgI').innerHTML=musIcon((MUS[e.a]||'').split(' '),30);
+  $('dlgT').textContent=e.n;$('dlgE').textContent=e.en;
   $('dlgB').innerHTML=`<div class="se"><figure>${FIGS(e.a,0)}<figcaption>البداية</figcaption></figure><figure>${FIG(e.a,MUS[e.a]||'')}<figcaption>الحركة</figcaption></figure><figure>${FIGS(e.a,Math.max(1,Math.floor(n/2))/n)}<figcaption>النهاية</figcaption></figure></div>
   <div class="facts"><div><b>${e.sets}</b><small>مجموعات</small></div><div><b>${esc(e.reps)}</b><small>${e.t?'المدة':'عدّات'}</small></div><div><b>${e.rest?e.rest+' ث':'—'}</b><small>راحة بين المجموعات</small></div></div>
   <h4>العضلات</h4><div class="tg2"><span class="mus" style="margin:0">${esc(musTxt(e))}</span><span>مساعدة: ${esc(e.sec)}</span></div>
