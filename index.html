@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>برنامج التمرين في البيت</title>
 <meta name="claude:search" content="تطبيق تمرين في البيت لبرنامج مبتدئين 8 أسابيع لخسارة الوزن: تمرين النهارده مع تايمر بيمشي معاك مجموعة مجموعة، وجدول الأسبوع، ودليل تمارين بالعضلات، وصفحة تقدّم لتسجيل الوزن. شكل فاتح ونضيف أبيض وأزرق وبرتقالي، ولاعب مرسوم مسطح والعضلة الشغالة بالبرتقالي. Home workout app, fitness tracker, workout timer.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F6FEB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تمريني">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -477,5 +484,6 @@ function loop(){
 drawAll();route();loop();
 }
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
 </body>
 </html>
