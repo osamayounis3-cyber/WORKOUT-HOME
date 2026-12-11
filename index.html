@@ -13,7 +13,7 @@
    PICTURE: لاعب مرسوم مسطح كحلي، والعضلة الشغالة برتقالي
    COLOUR and TYPE: أبيض وأزرق #1F6FEB وبرتقالي #FF8A3D، خط IBM Plex Sans Arabic
    LAYOUT: عمود واحد بعرض 720 بكسل، وشريط تبويبات تحت ثابت */
-:root{color-scheme:light dark;--bg:light-dark(#F5F6F2,#0F1318);--card:light-dark(#FFFFFF,#181D24);--ink:light-dark(#14171C,#EEF1F5);--mute:light-dark(#5E6673,#9AA3B2);--line:light-dark(#E6E8EC,#272D36);--soft:light-dark(#EEF3FE,#1A2333);--blue:#1F6FEB;--org:#FF8A3D;--org2:light-dark(#D9621C,#FFA366);--ok:#1E9E6A;--body:light-dark(#24324D,#D3DBEA);--body2:light-dark(#8D99B3,#6E7B94);--eq:light-dark(#C9D0DB,#3A4250);--iron:light-dark(#5B6578,#8C97AB)}
+:root{color-scheme:light dark;--bg:light-dark(#F5F6F2,#0F1318);--card:light-dark(#FFFFFF,#181D24);--ink:light-dark(#14171C,#EEF1F5);--mute:light-dark(#5E6673,#9AA3B2);--line:light-dark(#E6E8EC,#272D36);--soft:light-dark(#EEF3FE,#1A2333);--blue:#1F6FEB;--org:#FF8A3D;--org2:light-dark(#D9621C,#FFA366);--ok:#1E9E6A;--body:light-dark(#24324D,#D3DBEA);--body2:light-dark(#8D99B3,#6E7B94);--b-hi:light-dark(#4A5F8C,#F4F7FC);--b-lo:light-dark(#121A2B,#9AA7BF);--b2-hi:light-dark(#B7C1D4,#8995AD);--b2-lo:light-dark(#6B7894,#4D586E);--h-hi:#FFC08F;--h-lo:#D9561A;--shd:light-dark(#1F2A4433,#00000066);--eq:light-dark(#C9D0DB,#3A4250);--iron:light-dark(#5B6578,#8C97AB)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding-bottom:92px}
@@ -27,6 +27,16 @@ h1,h2,h3{margin:0;line-height:1.2}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b-hi)"/><stop offset=".55" style="stop-color:var(--body)"/><stop offset="1" style="stop-color:var(--b-lo)"/></linearGradient>
+<linearGradient id="gB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--b2-hi)"/><stop offset="1" style="stop-color:var(--b2-lo)"/></linearGradient>
+<linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--h-hi)"/><stop offset=".5" style="stop-color:var(--org)"/><stop offset="1" style="stop-color:var(--h-lo)"/></linearGradient>
+<radialGradient id="gJ" cx=".35" cy=".3" r=".75"><stop offset="0" style="stop-color:var(--b-hi)"/><stop offset="1" style="stop-color:var(--b-lo)"/></radialGradient>
+<radialGradient id="gJ2" cx=".35" cy=".3" r=".75"><stop offset="0" style="stop-color:var(--b2-hi)"/><stop offset="1" style="stop-color:var(--b2-lo)"/></radialGradient>
+<radialGradient id="gJH" cx=".35" cy=".3" r=".75"><stop offset="0" style="stop-color:var(--h-hi)"/><stop offset="1" style="stop-color:var(--h-lo)"/></radialGradient>
+<radialGradient id="gS"><stop offset="0" style="stop-color:var(--shd)"/><stop offset="1" style="stop-color:transparent"/></radialGradient>
+<filter id="fG" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="2.6" style="flood-color:#FF8A3D;flood-opacity:.75"/></filter>
+</defs></svg>
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .top h1{font-size:22px;font-weight:700}
@@ -260,32 +270,37 @@ const musTxt=a=>musOf(a).map(m=>MN[m]).join(' و');
 const FRONT=new Set(['stand','breath','march','arms','sway','knees','jacks','step','lat','rear','sp','hang','kneeR','neg','side','neck']);
 const f1=v=>v.toFixed(1),lerp=(a,b,t)=>a+(b-a)*t;
 function pose(k,ph){const A=AN[k]||AN.stand,fr=A.f,n=fr.length,u=(((ph%1)+1)%1)*n,i=Math.floor(u),t0=u-i,t=t0*t0*(3-2*t0),a=fr[i],b=fr[(i+1)%n];return a.map((v,j)=>v+(b[j]-v)*t)}
-function cap(x1,y1,x2,y2,w1,w2,col){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,r1=w1/2,r2=w2/2;
-  return `<path d="M${f1(x1+nx*r1)} ${f1(y1+ny*r1)}L${f1(x2+nx*r2)} ${f1(y2+ny*r2)}A${r2} ${r2} 0 0 0 ${f1(x2-nx*r2)} ${f1(y2-ny*r2)}L${f1(x1-nx*r1)} ${f1(y1-ny*r1)}A${r1} ${r1} 0 0 0 ${f1(x1+nx*r1)} ${f1(y1+ny*r1)}Z" style="fill:${col}"/>`}
-const dot=(x,y,r,col)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" style="fill:${col}"/>`;
-const poly=(pts,col)=>`<path d="M${pts.map(q=>f1(q[0])+' '+f1(q[1])).join('L')}Z" style="fill:${col};stroke:${col};stroke-width:3;stroke-linejoin:round"/>`;
-const DB=(x,y)=>`<rect x="${f1(x-10)}" y="${f1(y-1.5)}" width="20" height="3" rx="1.5" style="fill:var(--iron)"/><rect x="${f1(x-16)}" y="${f1(y-7)}" width="6.5" height="14" rx="2.5" style="fill:var(--iron)"/><rect x="${f1(x+9.5)}" y="${f1(y-7)}" width="6.5" height="14" rx="2.5" style="fill:var(--iron)"/>`;
+/* col: 'b' جسم قدام، 'b2' الطرف اللي ورا، 'h' العضلة الشغالة */
+const FILL={b:'url(#gB)',b2:'url(#gB2)',h:'url(#gH)'},JF={b:'url(#gJ)',b2:'url(#gJ2)',h:'url(#gJH)'};
+function cap(x1,y1,x2,y2,w1,w2,col){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,r1=w1/2,r2=w2/2,o=Math.min(r1,r2)*.42;
+  return `<path d="M${f1(x1+nx*r1)} ${f1(y1+ny*r1)}L${f1(x2+nx*r2)} ${f1(y2+ny*r2)}A${r2} ${r2} 0 0 0 ${f1(x2-nx*r2)} ${f1(y2-ny*r2)}L${f1(x1-nx*r1)} ${f1(y1-ny*r1)}A${r1} ${r1} 0 0 0 ${f1(x1+nx*r1)} ${f1(y1+ny*r1)}Z" fill="${FILL[col]}"${col==='h'?' filter="url(#fG)"':''}/>`+
+  `<path d="M${f1(x1+nx*o)} ${f1(y1+ny*o)}L${f1(x2+nx*o*.8)} ${f1(y2+ny*o*.8)}" style="stroke:#fff;stroke-width:${f1(Math.max(1.2,Math.min(w1,w2)*.16))};stroke-linecap:round;opacity:${col==='b2'?.18:.3}"/>`}
+const dot=(x,y,r,col)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${JF[col]}"${col==='h'?' filter="url(#fG)"':''}/>`;
+const poly=(pts,col)=>`<path d="M${pts.map(q=>f1(q[0])+' '+f1(q[1])).join('L')}Z" fill="${FILL[col]}" style="stroke:${col==='h'?'var(--org)':'var(--body)'};stroke-width:2.4;stroke-linejoin:round"${col==='h'?' filter="url(#fG)"':''}/>`;
+const DB=(x,y)=>`<rect x="${f1(x-10)}" y="${f1(y-1.5)}" width="20" height="3" rx="1.5" style="fill:var(--iron)"/><rect x="${f1(x-16)}" y="${f1(y-7)}" width="6.5" height="14" rx="2.5" fill="url(#gJ)"/><rect x="${f1(x+9.5)}" y="${f1(y-7)}" width="6.5" height="14" rx="2.5" fill="url(#gJ)"/><rect x="${f1(x-14.6)}" y="${f1(y-5.5)}" width="1.6" height="6" rx=".8" style="fill:#fff;opacity:.35"/><rect x="${f1(x+10.9)}" y="${f1(y-5.5)}" width="1.6" height="6" rx=".8" style="fill:#fff;opacity:.35"/>`;
 function man(key,ph,mus){
   const A=AN[key]||AN.stand,p=pose(key,ph),M=m=>mus.includes(m),Q=i=>[p[i],p[i+1]],fr=FRONT.has(key);
-  const B='var(--body)',B2='var(--body2)',H='var(--org)',col=(hot,back)=>hot?H:back?B2:B;
+  const B='b',B2='b2',H='h',col=(hot,back)=>hot?H:back?B2:B;
   const nk=Q(2),hp=Q(4),hd=Q(0);let tor='',sL=nk,sR=nk,hL=hp,hR=hp;
   if(fr){const dx=hp[0]-nk[0],dy=hp[1]-nk[1],L=Math.hypot(dx,dy)||1,qx=-dy/L,qy=dx/L,at=(t,w)=>[nk[0]+dx*t+qx*w,nk[1]+dy*t+qy*w],sh=Math.min(20,L*.44);
     tor=poly([at(0,-sh),at(0,sh),at(.45,sh*.8),at(.45,-sh*.8)],col(M('chest')||M('back')))+poly([at(.43,-sh*.8),at(.43,sh*.8),at(1.02,sh*.66),at(1.02,-sh*.66)],col(M('core')));
+    const ln=(a,b,o)=>`<path d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}" style="stroke:#000;stroke-width:.9;opacity:${o||.18}"/>`;
+    tor+=ln(at(.36,-sh*.78),at(.4,0))+ln(at(.4,0),at(.36,sh*.78))+ln(at(.08,0),at(.98,0),.14)+[.58,.72,.86].map(t=>ln(at(t,-sh*.4),at(t,sh*.4),.12)).join('');
     sL=at(.06,-sh);sR=at(.06,sh);hL=at(1,-sh*.42);hR=at(1,sh*.42)}
   else{const mx=lerp(nk[0],hp[0],.5),my=lerp(nk[1],hp[1],.5);tor=cap(mx,my,hp[0],hp[1],22,24,col(M('core')))+cap(nk[0],nk[1],mx,my,28,23,col(M('chest')||M('back')))}
   const side=(pt,a,b)=>((pt[0]<nk[0])===(a[0]<b[0]))?a:b,sft=(pt,s)=>fr?[pt[0]+(s[0]-nk[0])*.7,pt[1]+(s[1]-nk[1])*.7]:pt;
   const leg=(h,k,f,back)=>{const cx=lerp(k[0],f[0],.3),cy=lerp(k[1],f[1],.3),dir=f[0]<h[0]-25?-1:1;
-    return cap(h[0],h[1],k[0],k[1],19,13,col(M('legs'),back))+cap(k[0],k[1],cx,cy,13,14,col(M('calves'),back))+cap(cx,cy,f[0],f[1],14,8,col(M('calves'),back))+cap(f[0],f[1],f[0]+(fr?0:9*dir),f[1]+2,8,6,back?B2:B)+(M('glutes')&&!fr?cap(h[0],h[1],lerp(h[0],k[0],.35),lerp(h[1],k[1],.35),22,19,H):'')};
-  const arm=(s,e,h,back)=>cap(s[0],s[1],e[0],e[1],12,10,col(M('arms'),back))+cap(e[0],e[1],h[0],h[1],10,7,back?B2:B)+dot(s[0],s[1],7.5,col(M('sh'),back));
+    return cap(h[0],h[1],k[0],k[1],19,13,col(M('legs'),back))+cap(k[0],k[1],cx,cy,13,14,col(M('calves'),back))+cap(cx,cy,f[0],f[1],14,8,col(M('calves'),back))+dot(k[0],k[1],6.8,back?B2:B)+cap(f[0],f[1],f[0]+(fr?0:9*dir),f[1]+2,8,6,back?B2:B)+(M('glutes')&&!fr?cap(h[0],h[1],lerp(h[0],k[0],.35),lerp(h[1],k[1],.35),22,19,H):'')};
+  const arm=(s,e,h,back)=>cap(s[0],s[1],e[0],e[1],12,10,col(M('arms'),back))+cap(e[0],e[1],h[0],h[1],10,7,back?B2:B)+dot(e[0],e[1],5.2,back?B2:B)+dot(h[0],h[1],4.4,back?B2:B)+dot(s[0],s[1],7.8,col(M('sh'),back));
   const kL=Q(6),kR=Q(10),eL=Q(14),eR=Q(18),shL=fr?side(eL,sL,sR):nk,shR=fr?side(eR,sL,sR):nk;
   const aL=sft(Q(16),shL),aR=sft(Q(20),shR);
   return leg(fr?side(kL,hL,hR):hp,kL,Q(8),1)+arm(shL,sft(eL,shL),aL,1)+cap(nk[0],nk[1],hd[0],hd[1],9,9,B)+tor+(fr&&M('glutes')?poly([hL,hR,[hR[0],hR[1]+10],[hL[0],hL[1]+10]],H):'')+
-    leg(fr?side(kR,hL,hR):hp,kR,Q(12),0)+arm(shR,sft(eR,shR),aR,0)+dot(hd[0],hd[1],12,B)+(A.db===2?DB(aL[0],aL[1]):'')+(A.db?DB(aR[0],aR[1]):'');
+    leg(fr?side(kR,hL,hR):hp,kR,Q(12),0)+arm(shR,sft(eR,shR),aR,0)+dot(hd[0],hd[1],12,B)+`<ellipse cx="${f1(hd[0]-3.5)}" cy="${f1(hd[1]-4)}" rx="4" ry="2.6" style="fill:#fff;opacity:.22"/>`+(A.db===2?DB(aL[0],aL[1]):'')+(A.db?DB(aR[0],aR[1]):'');
 }
 const eqs=k=>((AN[k]||{}).x||[]).map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" style="stroke:var(--eq);stroke-width:6;stroke-linecap:round"/>`).join('');
 const VB='10 0 180 196';
-const figStatic=(k,ph)=>`<svg viewBox="${VB}" aria-hidden="true"><ellipse cx="${f1(pose(k,ph)[4])}" cy="189" rx="42" ry="4.5" style="fill:var(--line)"/>${eqs(k)}${man(k,ph,musOf(k))}</svg>`;
-const figLive=k=>`<svg viewBox="${VB}" aria-hidden="true"><ellipse cx="100" cy="189" rx="42" ry="4.5" style="fill:var(--line)"/>${eqs(k)}<g class="mm" data-a="${k}"></g></svg>`;
+const figStatic=(k,ph)=>`<svg viewBox="${VB}" aria-hidden="true"><ellipse cx="${f1(pose(k,ph)[4])}" cy="189" rx="50" ry="6" fill="url(#gS)"/>${eqs(k)}${man(k,ph,musOf(k))}</svg>`;
+const figLive=k=>`<svg viewBox="${VB}" aria-hidden="true"><ellipse cx="100" cy="189" rx="50" ry="6" fill="url(#gS)"/>${eqs(k)}<g class="mm" data-a="${k}"></g></svg>`;
 
 /* ===== التمارين ===== */
 const GR={chest:'الصدر',back:'الضهر',sh:'الأكتاف',arms:'الدراعات',abs:'البطن',legs:'الرجل',cardio:'كارديو'};
