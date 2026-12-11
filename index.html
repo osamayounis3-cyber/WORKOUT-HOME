@@ -244,11 +244,22 @@ form.w button{min-height:48px;border:0;border-radius:14px;background:var(--blue)
 .dt ol,.dt ul{margin:0;padding-inline-start:22px}.dt li{margin:4px 0}
 .mt{display:inline-block;background:#ff8a3d1f;color:var(--org2);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
 .yt{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:700;text-decoration:none}
+.vid{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+.vact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.vact a,.vact button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;cursor:pointer}
+.vact .red{background:#FF0033;border-color:#FF0033;color:#fff}
+.vsave{display:flex;gap:8px;margin-top:8px}
+.vsave input{flex:1;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);direction:ltr}
+.vsave button{min-height:44px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
+.vsave button.ghost{background:var(--card);color:var(--mute);border:1px solid var(--line)}
 </style>
 <section class="sheet" id="player" hidden aria-label="التمرين">
   <div class="sh-top"><button class="x" id="pX" aria-label="قفل">×</button><div class="pbar"><i id="pB"></i></div><span class="cnt" id="pC"></span></div>
   <div class="pl" id="pl">
     <div class="stage"><svg class="ring" viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="46" fill="none" stroke-width="4"/><circle class="pr" id="pR" cx="50" cy="50" r="46" fill="none" stroke-width="4" stroke-linecap="round"/></svg><div class="fgw" id="pF"></div></div>
+    <div class="vid" id="pVid" hidden></div>
+    <div class="vact" id="pVa"></div>
     <span class="ph" id="pPh">تمرين</span>
     <div class="pn" id="pN"></div>
     <div class="pi" id="pI"></div>
@@ -258,7 +269,7 @@ form.w button{min-height:48px;border:0;border-radius:14px;background:var(--blue)
   </div>
   <div class="pl fin" id="fin" hidden><h2>برافو! 💪</h2><p class="muted">خلصت تمرين النهارده.</p><button id="finOk" style="background:var(--ok);color:#fff">علّم إن اليوم خلص</button><button id="finX" style="background:var(--card)">رجوع</button></div>
 </section>
-<section class="sheet" id="detail" hidden aria-label="تفاصيل التمرين">
+<section class="sheet" id="detail" style="z-index:50" hidden aria-label="تفاصيل التمرين">
   <div class="sh-top"><button class="x" id="dX" aria-label="قفل">×</button></div>
   <div class="dt" id="dB"></div>
 </section>
@@ -358,6 +369,18 @@ const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse
 let t0=ld('wt-start2',null);if(!t0){t0=ds(new Date());sv('wt-start2',t0)}
 let wk=+ld('wt-wk',1);if(!(wk>=1&&wk<=8))wk=1;
 let done=ld('wt-done',{})||{},WT=ld('wt-weights',{})||{};
+/* فيديو لكل تمرين: لينك يوتيوب بتحطه مرة واحدة، ويشتغل جوه التمرين */
+let VID=ld('wt-vids',{})||{};
+const canEmbed=/github\.io$/.test(location.hostname)||location.protocol==='file:';
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:/^[A-Za-z0-9_-]{11}$/.test(String(u).trim())?String(u).trim():''};
+const ytSearch=e=>'https://www.youtube.com/results?search_query='+encodeURIComponent(e.en+' exercise how to');
+const ytWatch=id=>'https://www.youtube.com/watch?v='+id;
+const ytEmbed=id=>`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&rel=0&modestbranding=1" title="فيديو التمرين" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+function vidBlock(e){const id=VID[e.id];
+  return `<h4>فيديو التمرين</h4>${id&&canEmbed?`<div class="vid">${ytEmbed(id)}</div>`:''}
+  <div class="vact" style="justify-content:flex-start">${id?`<a class="red" href="${ytWatch(id)}" target="_blank" rel="noopener">▶ افتح الفيديو على يوتيوب</a>`:`<a class="red" href="${ytSearch(e)}" target="_blank" rel="noopener">▶ دوّر على فيديو في يوتيوب</a>`}</div>
+  <p class="muted" style="margin:10px 0 0;font-size:14px">${id?'ده الفيديو اللي اخترته، وبيشتغل جوه التمرين وانت بتعمله.':'لاقيت فيديو عاجبك؟ انسخ لينكه من يوتيوب (مشاركة ← نسخ الرابط) والصقه هنا، وهيشتغل جوه التمرين وانت بتعمله من غير ما تخرج.'}</p>
+  <form class="vsave" data-e="${e.id}"><input name="u" inputmode="url" placeholder="https://youtu.be/..." aria-label="لينك فيديو يوتيوب" value="${id?esc(ytWatch(id)):''}"><button type="submit">احفظ</button>${id?'<button type="button" class="ghost" data-rm="1">امسح</button>':''}</form>`}
 let day=new Date().getDay(),gsel='all';
 
 /* ===== النهارده ===== */
@@ -401,11 +424,13 @@ function openEx(id){
   <h4>الأدوات</h4><p style="margin:0">${esc(needTxt(e))}</p>
   <h4>طريقة الأداء</h4><ol>${e.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
   <h4>أخطاء تبعد عنها</h4><ul>${e.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${e.alt?`<h4>أسهل</h4><p style="margin:0">${esc(e.alt)}</p>`:''}
-  <p><a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.en+' exercise how to')}" target="_blank" rel="noopener">شوف فيديو على يوتيوب ↗</a></p>`;
+  ${vidBlock(e)}`;
   $('detail').hidden=false;$('detail').scrollTop=0;dminis=reg($('dB'));document.body.style.overflow='hidden';
 }
 let dminis=[];
-$('dX').addEventListener('click',()=>{$('detail').hidden=true;dminis=[];document.body.style.overflow=''});
+$('dX').addEventListener('click',()=>{$('detail').hidden=true;dminis=[];if($('player').hidden)document.body.style.overflow='';$('dB').innerHTML='';if(!$('player').hidden)paint(true)});
+$('dB').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('form.vsave');if(!f)return;const id=ytId(f.u.value);if(!id){f.u.setCustomValidity('اللينك ده مش لينك فيديو يوتيوب');f.u.reportValidity();f.u.setCustomValidity('');return}VID[f.dataset.e]=id;sv('wt-vids',VID);openEx(f.dataset.e)});
+$('dB').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const f=b.closest('form');delete VID[f.dataset.e];sv('wt-vids',VID);openEx(f.dataset.e)});
 /* ===== تقدّمي ===== */
 function drawProg(){
   const ks=Object.keys(WT).sort(),now=ks.length?WT[ks[ks.length-1]]:115,lost=Math.max(0,115-now);
@@ -439,21 +464,28 @@ function paint(full){
   $('pC').textContent=(idx+1)+' / '+seq.length;
   $('pF').innerHTML=figLive(x.a);pminis=reg($('pF'));pminis.forEach(c=>{c.m=x.k==='work'?c.m:[];c.slow=x.k!=='work'});
   const nx=seq.slice(idx+1).find(y=>y.k!=='rest');
+  const ex=x.k==='work'&&x.id?EXI[x.id]:null,vid=ex&&VID[ex.id];
+  if(vid&&canEmbed&&showVid){if(curVid!==vid){$('pVid').innerHTML=ytEmbed(vid);curVid=vid}$('pVid').hidden=false;document.querySelector('#pl .stage').hidden=true}
+  else{$('pVid').hidden=true;$('pVid').innerHTML='';curVid='';document.querySelector('#pl .stage').hidden=false}
+  $('pVa').innerHTML=ex?(vid?`<a class="red" href="${ytWatch(vid)}" target="_blank" rel="noopener">▶ الفيديو على يوتيوب</a>`:`<a class="red" href="${ytSearch(ex)}" target="_blank" rel="noopener">▶ دوّر على يوتيوب</a><button data-x="${ex.id}">+ ضيف فيديو للتمرين ده</button>`)+(vid&&canEmbed?`<button id="pTog">${showVid?'اعرض الرسمة':'اعرض الفيديو'}</button>`:''):'';
   $('pNx').innerHTML=nx?`<div class="th">${figStatic(nx.a,.3)}</div><div><small>الجاية</small><b>${esc(nx.n)}</b></div>`:'<div><small>الجاية</small><b>آخر حاجة في التمرين</b></div>';
 }
-let pminis=[];
-function step(){left=endAt-Date.now();if(left<=0){if(idx>=seq.length-1){stop();finish();return}idx++;left=seq[idx].s*1000;endAt=Date.now()+left;paint(true);return}paint(false)}
+let pminis=[],showVid=true,curVid='';
+function step(){left=endAt-Date.now();if(left>0){paint(false);return}
+  while(left<=0){if(idx>=seq.length-1){stop();finish();return}idx++;endAt+=seq[idx].s*1000;left=endAt-Date.now()}
+  paint(true)}
 async function play(){running=true;endAt=Date.now()+left;clearInterval(tick);tick=setInterval(step,200);try{lock=await navigator.wakeLock.request('screen')}catch(e){}paint(false)}
 function stop(){running=false;clearInterval(tick);try{lock&&lock.release();lock=null}catch(e){}}
 function jump(i){const r=running;stop();idx=Math.max(0,Math.min(seq.length-1,i));left=seq[idx].s*1000;paint(true);if(r)play();else paint(false)}
 function finish(){$('pl').hidden=true;$('fin').hidden=false}
 function openPlayer(){seq=daySeq(day,wk);idx=0;left=seq[0].s*1000;$('pl').hidden=false;$('fin').hidden=true;$('player').hidden=false;document.body.style.overflow='hidden';paint(true)}
-function closePlayer(){stop();$('player').hidden=true;pminis=[];document.body.style.overflow=''}
+function closePlayer(){stop();$('player').hidden=true;pminis=[];$('pVid').innerHTML='';curVid='';document.body.style.overflow=''}
 $('start').addEventListener('click',openPlayer);
 $('pX').addEventListener('click',closePlayer);$('finX').addEventListener('click',closePlayer);
 $('finOk').addEventListener('click',()=>{done[ds(new Date())]=1;sv('wt-done',done);closePlayer();drawAll()});
 $('pGo').addEventListener('click',()=>{running?(stop(),paint(false)):play()});
 $('pNext').addEventListener('click',()=>jump(idx+1));
+$('pVa').addEventListener('click',e=>{if(e.target.id==='pTog'){showVid=!showVid;paint(true);return}const b=e.target.closest('[data-x]');if(b)openEx(b.dataset.x)});
 $('pPrev').addEventListener('click',()=>jump(left<seq[idx].s*1000-2000?idx:idx-1));
 document.addEventListener('visibilitychange',async()=>{if(running&&document.visibilityState==='visible'){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('detail').hidden)$('dX').click();else if(!$('player').hidden)closePlayer()}});
