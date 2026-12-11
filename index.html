@@ -43,12 +43,28 @@ header .meta{order:4}
   <h1>جدول التمرين والتايمر</h1>
   <nav class="tabs" aria-label="أقسام الصفحة"><a href="#plan" data-v="plan">جدولي والتايمر</a><a href="#guide" data-v="guide">دليل التمارين</a><a href="#build" data-v="build">اعمل برنامجك</a></nav>
   <div class="days" id="pg" role="group" aria-label="اليوم"></div>
+  <div class="lv" id="wkg" role="group" aria-label="أسبوع البرنامج"></div>
   <div class="lv" id="lvg" role="group" aria-label="المستوى">
     <button data-l="beg">مبتدئ</button><button data-l="mid">متوسط</button><button data-l="adv">متقدم</button>
   </div>
   <div class="meta" id="meta"></div>
 </header>
 <div id="v-plan" class="view">
+<style>
+.pgm{background:#2f3b24;color:#f2f4ea;border-radius:22px;padding:clamp(14px,2.5vw,22px);margin-bottom:16px}
+.pgm h2{margin:0;font-size:clamp(22px,3.4vw,30px);font-weight:900;line-height:1.15}
+.pgm p{margin:2px 0 0;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.stats div{background:#ffffff14;border-radius:14px;padding:8px 12px}
+.stats b{display:block;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}.stats small{opacity:.8;font-size:13px}
+.pbar{height:10px;border-radius:10px;background:#ffffff22;margin-top:12px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#c8d96f;border-radius:10px}
+</style>
+<section class="pgm">
+  <h2>برنامج المبتدئين: أول 8 أسابيع</h2>
+  <p>رحلة من 115 لـ 85 كجم · الطول 185 سم · الأدوات: دمبل، وتريدميل، وبنش بطن</p>
+  <div class="stats"><div><b id="sNow">115</b><small>وزنك الحالي (كجم)</small></div><div><b>85</b><small>الهدف (كجم)</small></div><div><b id="sLost">0</b><small>نزلت (كجم)</small></div><div><b id="sLeft">30</b><small>فاضل (كجم)</small></div></div>
+  <div class="pbar"><i id="sBar"></i></div>
+</section>
 
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px)}
@@ -135,7 +151,7 @@ ol.seq li.cur button{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
 </style>
 <section class="wk">
   <h2>جدول الأسبوع</h2>
-  <p class="s">الأسبوع بيبدأ يوم الجمعة. 5 أيام تمرين، والأحد والخميس راحة. كل يوم بيشتغل على حاجة مختلفة علشان العضلة ترتاح قبل ما تشتغل تاني. اضغط على أي يوم علشان تفتح تمرينه.</p>
+  <p class="s">الأسبوع بيبدأ يوم الجمعة: 3 أيام جسم كامل، و3 أيام مشي، والخميس راحة. اضغط على أي يوم علشان تفتح تمرينه.</p>
   <div id="week"></div>
 </section>
 <style>
@@ -162,15 +178,29 @@ ol.seq li.cur button{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
 .tg button.rest{background:transparent;color:var(--mute)}
 .tg button.done{background:#1fbf6a;border-color:#1fbf6a;color:#fff}
 .tg button.today{box-shadow:0 0 0 2px #2f3b24}
+.tg button small{display:block;font-size:11px;opacity:.75}
+.wlog{margin-top:16px;border-top:1px solid light-dark(#cfd4bf,#2c3626);padding-top:12px}
+.wlog label{font-weight:700;font-size:14px}
+.wrow{display:flex;gap:8px;margin-top:6px;max-width:360px}
+.wrow input{flex:1;min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}
+.wrow button{min-height:44px;border:0;border-radius:12px;background:#2f3b24;color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+#wlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;max-width:360px}
+#wlist li{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 10px;font-variant-numeric:tabular-nums}
+#wlist button{border:0;background:none;color:var(--mute);min-width:40px;min-height:36px;cursor:pointer;font-size:18px}
 details.full{margin-top:20px}details.full summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 </style>
 <section class="poster">
   <div class="ph"><h2 id="ptitle">حركات اليوم</h2><span id="psub"></span></div>
   <ul class="cards" id="cards"></ul>
   <div class="trk">
-    <h3>تحدي 4 أسابيع</h3>
-    <p>علّم على كل يوم تخلصه. أول أسبوعين مبتدئ، وبعدهم متوسط. العلامات بتتحفظ على الجهاز ده بس.</p>
+    <h3>متابعة الأسبوع <span id="trkW"></span> · <span id="trkC">0 / 7</span></h3>
+    <p>علّم على كل يوم تخلصه. العلامات والأوزان بتتحفظ على الجهاز ده بس.</p>
     <div class="tg" id="trk"></div>
+    <div class="wlog">
+      <h3>سجّل وزنك</h3>
+      <form id="wform"><label for="win">وزنك النهارده (كجم)</label><div class="wrow"><input id="win" type="number" step="0.1" min="40" max="250" inputmode="decimal" placeholder="115"><button type="submit">سجّل</button></div></form>
+      <ul id="wlist"></ul>
+    </div>
   </div>
 </section>
 <section class="plan">
@@ -178,7 +208,47 @@ details.full{margin-top:20px}details.full summary{cursor:pointer;font-weight:700
   <p class="s">اضغط على أي حركة علشان تبدأ منها.</p>
   <ol class="seq" id="seq"></ol>
   </details>
-  <p class="note" id="note">حافظ على الأداء الصح حتى لو هتعمل عدد أقل. ولو حسيت بدوخة أو ألم في الصدر أو المفاصل، وقّف فورًا. ولو عندك مشكلة صحية أو إصابة، استشير دكتور قبل ما تبدأ. ولو وزنك عالي، ابعد عن النط واعتمد على المشي بميل على التريدميل لحد ما وزنك ينزل شوية، علشان ركبك.</p>
+</section>
+<style>
+.info{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2.5vw,22px)}
+.info h2{margin:0 0 10px;font-size:22px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start}
+.tbl th{font-size:13px;color:var(--mute);font-weight:700}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.cur td{background:color-mix(in srgb,#c8d96f 30%,transparent);font-weight:700}
+.info p.s{color:var(--mute);font-size:14px;margin:10px 0 0}
+.rules{margin:0;padding-inline-start:22px}.rules li{margin:6px 0}
+.key{margin-top:12px;background:#2f3b24;color:#f2f4ea;border-radius:14px;padding:12px 14px;font-weight:700}
+</style>
+<section class="info">
+  <h2>تطوّر التريدميل في 8 أسابيع</h2>
+  <div class="scroll"><table class="tbl"><thead><tr><th>الأسبوع</th><th>مدة المشي</th><th>السرعة (كم/س)</th></tr></thead><tbody id="tmT"></tbody></table></div>
+  <p class="s">ماتنتقلش للمرحلة اللي بعدها غير لما الحالية تبقى مريحة. وتقدر تقلل الوقت أو السرعة لو تعبت.</p>
+</section>
+<section class="info">
+  <h2>الأكل اليومي</h2>
+  <p style="margin:0 0 10px">أهم حاجة إنك تخسر دهون وتحافظ على عضلاتك.</p>
+  <div class="scroll"><table class="tbl stack"><thead><tr><th>الوجبة</th><th>مثال</th></tr></thead><tbody>
+  <tr><td>الفطار</td><td>2 بيضة + عيش بلدي + خضار</td></tr>
+  <tr><td>سناك</td><td>حباية فاكهة</td></tr>
+  <tr><td>الغدا</td><td>فراخ أو سمك + رز بكمية محسوبة + سلطة</td></tr>
+  <tr><td>سناك</td><td>زبادي</td></tr>
+  <tr><td>العشا</td><td>جبنة قريش أو تونة + خضار</td></tr>
+  </tbody></table></div>
+  <p class="s">قلل الحلويات والمشروبات اللي فيها سكر والمقليات، وماتحرمش نفسك من الأكل بزيادة. تحديد السعرات بدقة محتاج تعرف نشاطك اليومي وتفاصيل أكلك.</p>
+</section>
+<section class="info">
+  <h2>تعليمات مهمة قبل أول تمرين</h2>
+  <ol class="rules">
+    <li>ماتبدأش بوزن 10 كجم. ابدأ بـ 5 كجم أو وزن أخف لو ينفع.</li>
+    <li>ماتتمرنش لحد ما العضلة تفشل خالص.</li>
+    <li>ماتستخدمش ميل التريدميل في أول أسبوعين.</li>
+    <li>ماتستخدمش زاوية البنش الكبيرة في تمارين البطن.</li>
+    <li>اشرب مية بانتظام.</li>
+    <li>لو حسيت بألم في صدرك أو دوخة أو ضيق نفس مش طبيعي، وقّف واطلب كشف طبي.</li>
+  </ol>
+  <p class="key">أهم نصيحة: أول يوم هدفه إنك تخلص التمرين وانت قادر ترجع تتمرن بعد يومين، مش إنك تخرج منه مهدود. بعد وقف سنة، الاستمرار أهم من الشدة.</p>
 </section>
 </div>
 
@@ -188,7 +258,8 @@ details.full{margin-top:20px}details.full summary{cursor:pointer;font-weight:700
 .tabs a[aria-current=page]{background:#2f3b24;color:#fff}
 .tabs{order:1}#lvg{order:2}
 @media(max-width:520px){.tabs a{flex:1 1 0;white-space:normal;padding:8px 4px;font-size:14px;line-height:1.25;display:grid;place-items:center}}
-body[data-v=guide] #pg,body[data-v=build] #pg,body[data-v=guide] #meta,body[data-v=build] #meta{display:none}
+body[data-v=guide] #pg,body[data-v=build] #pg,body[data-v=guide] #meta,body[data-v=build] #meta,body[data-v=guide] #wkg,body[data-v=build] #wkg,body[data-v=plan] #lvg{display:none}
+#wkg{order:2;overflow-x:auto;flex-wrap:nowrap;max-width:100%}#wkg button{flex:none;padding:8px 12px}
 .view[hidden]{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:700;font-size:14px;color:var(--mute)}
@@ -424,21 +495,55 @@ const X={
 };
 const mvk=k=>X[k]||Q(k);
 const STEADY={beg:10,mid:12,adv:15},LONG={beg:15,mid:18,adv:18};
+/* برنامج المبتدئين: أول 8 أسابيع */
+AN.deadbug={p:2.6,f:[[40,172,55,178,100,182,112,150,135,150,112,150,135,150,56,155,58,132,58,155,60,132],[40,172,55,178,100,182,112,150,135,150,130,172,165,176,40,165,22,170,58,155,60,132]]};
+MUS.deadbug='core';
+const WALK=[[15,'15–20','2.5–3'],[20,'20','3'],[25,'25','3'],[25,'25–30','3–3.5'],[30,'30','3–3.5'],[30,'30–35','3–3.5'],[35,'35','3.5–4'],[35,'35–40','حسب قدرتك']];
+let wk=1;try{wk=+localStorage.getItem('wt-wk')||1}catch(e){}if(!(wk>=1&&wk<=8))wk=1;
+const EXA=w=>[
+ ['tm',5,'2.5','إحماء'],
+ ['ex','squat','سكوات على كرسي','Chair Squat',2,'10',w===1?'من غير دمبل في أول أسبوع. اقعد على كرسي ثابت وقوم':'اقعد على كرسي ثابت وقوم. من غير دمبل أو بدمبل خفيف قدام صدرك'],
+ ['ex','fpress','ضغط دمبل على الأرض','Dumbbell Floor Press',2,'10','5 كجم لكل إيد لو الوزن مريح. نام على الأرض وادفع الدمبل لفوق'],
+ ['ex','row','سحب دمبل بإيد واحدة','One Arm Dumbbell Row',2,'10 لكل دراع','5 كجم كبداية. اسند إيدك على كرسي ثابت واسحب الدمبل ناحية وسطك',60],
+ ['ex','sp','ضغط أكتاف','Shoulder Press',2,'10','5 كجم لكل إيد لو تقدر تتحكم فيه. ادفع لفوق من غير ما تقوّس ضهرك'],
+ ['ex','curl','باي','Biceps Curl',2,'10','5 كجم لكل إيد. ارفع الدمبل من غير ما الكوع يتحرك لقدام'],
+ ['tm',5,'3','مشي'],['tm',2,'2.5','تهدئة']];
 const DAYS={
- 1:{n:'الاثنين',f:'علوي: صدر وضهر وأكتاف',m:['incl','rowR','rowL','sp','ipush','lat','hang','curl','plank'],r:{beg:2,mid:3,adv:3},tm:'steady'},
- 0:{n:'الأحد',f:'راحة',rest:1},
- 2:{n:'الثلاثاء',f:'سفلي وبطن',m:['gob','rdl','rlunge','thrust','sumo','calfr','kneeR','twist','plank'],r:{beg:2,mid:3,adv:3},tm:'steady'},
- 6:{n:'السبت',f:'كارديو تريدميل وبطن (يوم خفيف)',m:['plank','kneeR','bike','bridge','twist'],r:{beg:2,mid:2,adv:3},tm:'int',tn:{beg:8,mid:10,adv:12},first:1},
- 5:{n:'الجمعة',f:'جسم كامل (أول يوم في الأسبوع)',m:MOVES_EQ.map(x=>x[2]),r:{beg:2,mid:3,adv:3},tm:'int',tn:{beg:4,mid:5,adv:6}},
+ 5:{n:'الجمعة',f:'جسم كامل A',items:EXA},
+ 6:{n:'السبت',f:'مشي على التريدميل',items:w=>[['tm',5,'2.5','إحماء'],['tm',WALK[w-1][0],w===1?'3':WALK[w-1][2],'مشي'],['tm',5,'2.5','تهدئة'],['st',10]]},
+ 0:{n:'الأحد',f:'جسم كامل B',items:w=>[['tm',5,'2.5','إحماء'],
+   ['ex','rdl','رفعة رومانية','Romanian Deadlift',2,'10','5 كجم لكل إيد. ميل من وسطك وضهرك مفرود'],
+   ['ex','ipush','ضغط وإيديك على البنش','Incline Push-ups',2,'8','جسمك خط مستقيم من راسك لكعبك'],
+   ['ex','bor','سحب بالانحناء','Bent Over Row',2,'10','5 كجم لكل إيد. اسحب الدمبل ناحية وسطك وضهرك مفرود'],
+   ['ex','lat','رفرفة جانبي','Lateral Raises',2,'10','ابدأ بوزن خفيف جدًا، وارفع لحد مستوى الكتف بس'],
+   ['ex','calfr','سمانة','Calf Raises',2,'12','من غير دمبل. اطلع على صوابعك ببطء وانزل ببطء'],['st',5]]},
+ 1:{n:'الاثنين',f:'مشي وبطن',items:w=>[['tm',Math.max(20,WALK[w-1][0]),w===1?'3':WALK[w-1][2],'مشي'],
+   ['ex','crunch','كرنش على البنش','Bench Crunch',2,'10','بزاوية بسيطة ومريحة، مش الزاوية الكبيرة'],
+   ['ex','deadbug','ديد باج','Dead Bug',2,'8 لكل ناحية','نام على ضهرك، وافرد دراع والرجل العكسية ببطء وضهرك لازق في الأرض',60]]},
+ 2:{n:'الثلاثاء',f:'جسم كامل A',items:EXA,note:'كرّر تمارين الجمعة بنفس الأوزان والعدّات، بشرط تكون ارتحت من التمرين اللي فات'},
+ 3:{n:'الأربعاء',f:'مشي خفيف',items:w=>[['tm',Math.max(20,WALK[w-1][0]-5),'2.5–3','مشي مريح'],['st',10]]},
  4:{n:'الخميس',f:'راحة',rest:1},
- 3:{n:'الأربعاء',f:'عقلة وضهر ودراعات',m:['neg','hang','rowR','rowL','curl','hammer','sp','thruster'],r:{beg:2,mid:3,adv:3},tm:'long'},
  bw:{n:'من غير أدوات',f:'لو مسافر أو بره البيت'}
 };
+function planSeq(D,w){
+  const q=[],its=D.items(w),exs=its.filter(x=>x[0]==='ex');
+  its.forEach(it=>{
+    if(it[0]==='tm'){const [,m,sp,lb]=it,k=lb==='إحماء'?'warm':lb==='تهدئة'?'cool':'work';q.push({n:lb+' على التريدميل',t:'سرعة '+sp+' كم/س ومن غير ميل',s:m*60,k,a:'walk',g:'التريدميل',lab:(m===2?'دقيقتين':m<=10?m+' دقايق':m+' دقيقة')+' · '+sp+' كم/س'});return}
+    if(it[0]==='st'){const f=it[1]/5.5;COOL.forEach(([n,t,s],i)=>q.push({n,t,s:Math.round(s*f),k:'cool',a:CA[i],g:'إطالات '+it[1]+' دقايق'}));return}
+    const [,a,n,en,sets,reps,note,work]=it,nx=exs[exs.indexOf(it)+1];
+    for(let k=1;k<=sets;k++){
+      q.push({n:n+' ('+en+')',t:'المجموعة '+k+' من '+sets+' · '+reps+' عدّة. '+note,s:work||45,k:'work',a,y:en,g:n,lab:sets+' × '+reps});
+      const last=k===sets;q.push({n:'راحة',t:last?(nx?'جاية: '+nx[2]:'خلصت تمارين الدمبل'):'استريح 90 ثانية، وبعدها نفس التمرين تاني',s:90,k:'rest',a:last&&nx?nx[1]:a,peek:1,g:n});
+    }
+  });
+  return q;
+}
 const ORDER=['5','6','0','1','2','3','4','bw'];
 function makeSeq(d,lvk){
   const L=LV[lvk],D=DAYS[d],q=[];
   if(D.gen)return D.gen(lvk);
-  if(D.rest){q.push({n:'مشي خفيف (اختياري)',t:'يوم راحة. مشي هادي على التريدميل من غير ميل، أو انزل اتمشى',s:20*60,k:'cool',a:'walk',g:'راحة نشطة'});COOL.forEach(([n,t,s],i)=>q.push({n,t,s,k:'cool',a:CA[i],g:'إطالات'}));return q}
+  if(D.items)return planSeq(D,wk);
+  if(D.rest){COOL.forEach(([n,t,s],i)=>q.push({n,t,s,k:'cool',a:CA[i],g:'إطالات خفيفة (اختياري)'}));return q}
   const bw=d==='bw',M=bw?MOVES.map(([n,t],i)=>[n,t,MA[i],EN[i]]):D.m.map(mvk),R=bw?L.rounds:D.r[lvk];
   if(bw)WARM.forEach(([n,t,s],i)=>q.push({n,t,s,k:'warm',a:WA[i],g:'الإحماء'}));
   else WARM_EQ.forEach(([n,t,s,a])=>q.push({n,t,s,k:'warm',a,g:'الإحماء'}));
@@ -466,7 +571,9 @@ function build(){
   if(!DAYS[prog])prog=todayKey();
   const L=LV[lv],D=DAYS[prog];seq=makeSeq(prog,lv);
   $('pg').innerHTML=ORDER.map(k=>{const d=DAYS[k];return `<button data-p="${k}" aria-pressed="${k===prog}" class="${k===todayKey()?'today':''}"><b>${esc(d.n)}</b><small>${d.rest?'راحة':(k==='bw'?'بديل':k==='custom'?'برنامجي':mins(makeSeq(k,lv))+' دقيقة')}</small></button>`}).join('');
-  $('meta').textContent=D.rest?`${D.n}: يوم راحة. العضلات بتكبر وانت مرتاح، فالمشي الخفيف والإطالات هنا اختياريين.`:`${D.n}: ${D.f}. مستوى ${L.n}: ${L.w} ثانية شغل و${L.r} ثانية راحة. المدة حوالي ${mins(seq)} دقيقة.`;
+  $('meta').textContent=D.rest?`${D.n}: راحة من المقاومة والكارديو. نوم كويس واستشفاء. الإطالات الخفيفة اختيارية.`:D.items?`${D.n}: ${D.f}. الأسبوع ${wk}. المدة حوالي ${mins(seq)} دقيقة.${D.note?' '+D.note+'.':''}${D.items(wk).some(x=>x[0]==='ex')?' استريح 90 ثانية بين المجموعات، وماتستعجلش.':''}`:`${D.n}: ${D.f}. مستوى ${L.n}: ${L.w} ثانية شغل و${L.r} ثانية راحة. المدة حوالي ${mins(seq)} دقيقة.`;
+  $('wkg').innerHTML=WALK.map((_,i)=>`<button data-w="${i+1}" aria-pressed="${i+1===wk}">الأسبوع ${i+1}</button>`).join('');
+  $('tmT').innerHTML=WALK.map((r,i)=>`<tr class="${i+1===wk?'cur':''}"><td class="n">${i+1}</td><td class="n">${r[1]} دقيقة</td><td class="n">${r[2]}</td></tr>`).join('');
   document.querySelectorAll('#lvg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lv));if(document.body.dataset.v==='build')drawBuild();
   let g='',h='',no=0;
   seq.forEach((x,i)=>{
@@ -476,7 +583,7 @@ function build(){
   });
   $('seq').innerHTML=h;
   const DD=DAYS[prog],RR=DD.r?DD.r[lv]:LV[lv].rounds,seen=new Set(),items=[];
-  seq.forEach((x,i)=>{if((x.k==='work'||(DD.rest&&x.a!=='breath'))&&!seen.has(x.n)&&!/\(\d+ من \d+\)/.test(x.n.replace(/[A-Za-z].*/,''))){seen.add(x.n);items.push([x,i])}});
+  seq.forEach((x,i)=>{if((x.k==='work'||(x.a==='walk'&&x.k!=='rest')||(DD.rest&&x.a!=='breath'))&&!seen.has(x.n)&&!/\(\d+ من \d+\)/.test(x.n.replace(/[A-Za-z].*/,''))){seen.add(x.n);items.push([x,i])}});
   const iv=seq.find(x=>/\(1 من \d+\)$/.test(x.n));if(iv)items.push([{...iv,n:iv.n.replace(/ \(1 من (\d+)\)$/,''),cnt:iv.n.match(/من (\d+)/)[1]},seq.indexOf(iv)]);
   $('ptitle').textContent=DD.rest?DD.n+': يوم راحة':'حركات يوم '+DD.n;
   $('psub').textContent=DD.rest?'مشي خفيف وإطالات لو حابب':DD.f+' · '+mins(seq)+' دقيقة';
@@ -484,7 +591,7 @@ function build(){
     return `<li class="card" tabindex="0" data-i="${i}"><div class="ch"><i>${k+1}</i><b>${esc(x.n.replace(/\s*\([^)]*\)\s*$/,''))}</b></div>${FIG(x.a,m.join(' '))}<div class="cf"><b>${esc(tm)}</b><span>${esc(m.map(z=>MN[z]).join(' و'))}</span></div></li>`}).join('');
   minis=[...document.querySelectorAll('#cards .mm')].map(g=>({g,a:g.dataset.a,m:g.dataset.m.split(' ')}));
   drawTrk();
-  $('week').innerHTML=ORDER.filter(k=>k!=='bw'&&k!=='custom').map(k=>{const d=DAYS[k];return `<button data-p="${k}" class="${d.rest?'off':''}${k===prog?' on':''}"><b>${esc(d.n)}</b><span>${esc(d.f)}</span><small>${d.rest?'مشي خفيف اختياري':mins(makeSeq(k,lv))+' دقيقة · '+d.m.length+' حركات'}</small></button>`}).join('');
+  $('week').innerHTML=ORDER.filter(k=>k!=='bw'&&k!=='custom').map(k=>{const d=DAYS[k];return `<button data-p="${k}" class="${d.rest?'off':''}${k===prog?' on':''}"><b>${esc(d.n)}</b><span>${esc(d.f)}</span><small>${d.rest?'راحة واستشفاء':mins(makeSeq(k,lv))+' دقيقة'}</small></button>`}).join('');
   stop();idx=0;left=seq[0].s*1000;render(true);
 }
 const fmt=s=>{s=Math.max(0,Math.round(s));const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')};
@@ -542,16 +649,24 @@ let minis=[];
 const pad=n=>String(n).padStart(2,'0'),ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 let t0d=ds(new Date()),done={};try{t0d=localStorage.getItem('wt-start')||t0d;localStorage.setItem('wt-start',t0d);done=JSON.parse(localStorage.getItem('wt-done')||'{}')||{}}catch(e){}
 const DN=['أحد','اتنين','تلات','أربع','خميس','جمعة','سبت'];
+let WT={};try{WT=JSON.parse(localStorage.getItem('wt-weights')||'{}')||{}}catch(e){}
 function drawTrk(){
-  const [y,mo,d]=t0d.split('-').map(Number),t=ds(new Date());let h='';
-  for(let k=0;k<28;k++){
-    if(k%7===0)h+=`<div class="wl">الأسبوع ${k/7+1} · ${k<14?'مبتدئ':'متوسط'}</div>`;
-    const dt=new Date(y,mo-1,d+k),key=ds(dt),wd=dt.getDay(),rest=DAYS[wd]&&DAYS[wd].rest;
-    h+=`<button data-d="${key}" data-w="${wd}" class="${rest?'rest':''}${done[key]?' done':''}${key===t?' today':''}" aria-pressed="${!!done[key]}"><b>${done[key]?'✓':dt.getDate()}</b>${rest?'راحة':DN[wd]}</button>`;
+  const [y,mo,d]=t0d.split('-').map(Number),t=ds(new Date());let h='',c=0;
+  for(let k=0;k<7;k++){
+    const dt=new Date(y,mo-1,d+(wk-1)*7+k),key=ds(dt),wd=dt.getDay(),D=DAYS[wd];if(done[key])c++;
+    h+=`<button data-d="${key}" class="${D.rest?'rest':''}${done[key]?' done':''}${key===t?' today':''}" aria-pressed="${!!done[key]}"><b>${done[key]?'✓':dt.getDate()}</b>${esc(D.n)}<small>${esc(D.f)}</small></button>`;
   }
-  $('trk').innerHTML=h;
+  $('trk').innerHTML=h;$('trkC').textContent=c+' / 7';$('trkW').textContent=wk;
+  const ks=Object.keys(WT).sort(),now=ks.length?WT[ks[ks.length-1]]:115,lost=Math.max(0,115-now);
+  $('sNow').textContent=String(now);$('sLost').textContent=String(+lost.toFixed(1));$('sLeft').textContent=String(+Math.max(0,now-85).toFixed(1));
+  $('sBar').style.width=Math.min(100,lost/30*100)+'%';
+  $('wlist').innerHTML=ks.slice().reverse().map(k=>`<li><span>${esc(k)} · <b>${esc(String(WT[k]))}</b> كجم</span><button data-k="${esc(k)}" aria-label="امسح">×</button></li>`).join('');
 }
+const saveW=()=>{try{localStorage.setItem('wt-weights',JSON.stringify(WT))}catch(e){}};
+$('wform').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat($('win').value);if(!(v>=40&&v<=250))return;WT[ds(new Date())]=Math.round(v*10)/10;saveW();$('win').value='';drawTrk()});
+$('wlist').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;delete WT[b.dataset.k];saveW();drawTrk()});
 $('trk').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const k=b.dataset.d;if(done[k])delete done[k];else done[k]=1;try{localStorage.setItem('wt-done',JSON.stringify(done))}catch(e){}drawTrk()});
+$('wkg').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;wk=+b.dataset.w;try{localStorage.setItem('wt-wk',wk)}catch(e){}build()});
 const openCard=e=>{const c=e.target.closest('.card');if(!c||(e.type==='keydown'&&e.key!=='Enter'))return;jump(+c.dataset.i);document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'})};
 $('cards').addEventListener('click',openCard);$('cards').addEventListener('keydown',openCard);
 /* ===== دليل التمارين ===== */
