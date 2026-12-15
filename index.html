@@ -5,13 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>برنامج التمرين في البيت</title>
 <meta name="claude:search" content="تطبيق تمرين في البيت لبرنامج مبتدئين 8 أسابيع لخسارة الوزن: تمرين النهارده مع تايمر بيمشي معاك مجموعة مجموعة، وجدول الأسبوع، ودليل تمارين بالعضلات، وصفحة تقدّم لتسجيل الوزن. شكل فاتح ونضيف أبيض وأزرق وبرتقالي، ولاعب مرسوم مسطح والعضلة الشغالة بالبرتقالي. Home workout app, fitness tracker, workout timer.">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1F6FEB">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="تمريني">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -32,6 +25,13 @@ h1,h2,h3{margin:0;line-height:1.2}
 .muted{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F6FEB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تمريني">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -87,6 +87,7 @@ h1,h2,h3{margin:0;line-height:1.2}
   <div class="sec"><h3>تمارين اليوم ده</h3><a href="#week">يوم تاني؟</a></div>
   <ol class="list" id="tList"></ol>
   <p class="note" id="tNote"></p>
+  <p class="key" id="tWarn" style="margin:14px 4px 0">بعد فترة الانقطاع، أول أسبوعين هدفهم تتعوّد مش تختبر قدرتك. ابدأ بهدوء وماتتمرنش لحد الإنهاك.</p>
 </main>
 
 <style>
@@ -114,7 +115,7 @@ h1,h2,h3{margin:0;line-height:1.2}
   <ol class="list" id="days"></ol>
   <div class="sec"><h3>تطوّر التريدميل</h3></div>
   <div class="card" style="padding:4px 12px"><table class="tbl"><thead><tr><th>الأسبوع</th><th>مدة المشي</th><th>السرعة (كم/س)</th></tr></thead><tbody id="tmT"></tbody></table></div>
-  <p class="note">ماتنتقلش للمرحلة اللي بعدها غير لما الحالية تبقى مريحة، وتقدر تقلل الوقت أو السرعة لو تعبت.</p>
+  <p class="note">الميل صفر في الأول. السرعة حسب قدرتك، المهم تقدر تتكلم وانت ماشي، ومش لازم توصل للحد الأعلى. ماتنتقلش للمرحلة اللي بعدها غير لما الحالية تبقى مريحة.</p>
 </main>
 
 <style>
@@ -164,6 +165,19 @@ form.w button{min-height:48px;border:0;border-radius:14px;background:var(--blue)
   </section>
   <div class="sec"><h3>متابعة الأسبوع <span id="ckW"></span></h3><span class="muted" id="ckC" style="font-size:14px"></span></div>
   <section class="card"><div class="wkck" id="ck"></div></section>
+  <div class="sec"><h3>الأوزان كبداية</h3></div>
+  <section class="card" style="padding:4px 12px">
+    <table class="tbl"><tbody>
+      <tr><th>سكوات على كرسي</th><td>من غير دمبل</td></tr>
+      <tr><th>ضغط صدر على الأرض</th><td>5 كجم لكل إيد لو مريح</td></tr>
+      <tr><th>سحب بإيد واحدة</th><td>5 كجم</td></tr>
+      <tr><th>ضغط كتف</th><td>خفيف، و5 كجم لو تقدر تتحكم</td></tr>
+      <tr><th>بايسبس</th><td>5 كجم أو أقل</td></tr>
+      <tr><th>رفعة رومانية</th><td>5 كجم لكل إيد أو من غير وزن</td></tr>
+      <tr><th>رفع جانبي</th><td>خفيف جدًا أو من غير دمبل</td></tr>
+    </tbody></table>
+  </section>
+  <p class="note">الأوزان نقطة بداية مش إلزام. سيب 2–3 عدّات في نفسك قبل التعب الشديد، واستريح 60–90 ثانية بين المجموعات، وماتزودش الوزن لو شكل الحركة اتبوظ.</p>
   <div class="sec"><h3>الأكل اليومي</h3></div>
   <section class="card" style="padding:4px 12px">
     <table class="tbl"><tbody>
@@ -174,7 +188,16 @@ form.w button{min-height:48px;border:0;border-radius:14px;background:var(--blue)
       <tr><th>العشا</th><td>جبنة قريش أو تونة + خضار</td></tr>
     </tbody></table>
   </section>
-  <p class="note">أهم حاجة إنك تخسر دهون وتحافظ على عضلاتك. قلل الحلويات والمشروبات اللي فيها سكر والمقليات، وماتحرمش نفسك من الأكل بزيادة.</p>
+  <section class="card">
+    <ol class="rules">
+      <li>بروتين في كل وجبة: بيض أو فراخ أو سمك أو زبادي.</li>
+      <li>خضار وأكل فيه ألياف كل يوم.</li>
+      <li>قلل المشروبات المحلاة والحلويات والمقليات، من غير حرمان قاسي.</li>
+      <li>اشرب مية بانتظام ونام 7–9 ساعات قد ما تقدر.</li>
+      <li>الوزن مرة في الأسبوع بنفس الظروف، ومحيط البطن كل أسبوعين.</li>
+    </ol>
+  </section>
+  <p class="note">النزول التدريجي أحسن للحفاظ على العضلات. خسارة 30 كجم هدف طويل المدى، ومفيش ميعاد مضمون للوصول ليه.</p>
   <div class="sec"><h3>تعليمات مهمة</h3></div>
   <section class="card">
     <ol class="rules">
@@ -183,7 +206,7 @@ form.w button{min-height:48px;border:0;border-radius:14px;background:var(--blue)
       <li>ماتستخدمش ميل التريدميل في أول أسبوعين.</li>
       <li>ماتستخدمش زاوية البنش الكبيرة في تمارين البطن.</li>
       <li>اشرب مية بانتظام.</li>
-      <li>لو حسيت بألم في صدرك أو دوخة أو ضيق نفس مش طبيعي، وقّف واطلب كشف طبي.</li>
+      <li>لو حسيت بألم في صدرك أو دوخة أو ضيق نفس مش طبيعي، وقّف واطلب كشف طبي.</li><li>لو عندك ألم واضح في مفصل، ماتكملش الحركة اللي بتوجعك.</li>
     </ol>
     <p class="key">أول يوم هدفه إنك تخلص التمرين وانت قادر ترجع تتمرن بعد يومين، مش إنك تخرج منه مهدود. الاستمرار أهم من الشدة.</p>
   </section>
@@ -353,18 +376,18 @@ const TOOLS={db:'دمبل',bench:'بنش',bar:'عقلة',tm:'تريدميل',cha
 const needTxt=e=>e.need&&e.need.length?e.need.map(g=>g.map(t=>TOOLS[t]).join(' أو ')).join(' + '):'من غير أدوات';
 
 /* ===== البرنامج ===== */
-const WALK=[[15,'15–20','2.5–3'],[20,'20','3'],[25,'25','3'],[25,'25–30','3–3.5'],[30,'30','3–3.5'],[30,'30–35','3–3.5'],[35,'35','3.5–4'],[35,'35–40','حسب قدرتك']];
+const WALK=[[15,'15–20','2.5–3'],[20,'15–20','2.5–3'],[20,'20–25','3'],[25,'20–25','3'],[25,'25–30','3–3.5'],[30,'25–30','3–3.5'],[30,'30–35','3–4'],[35,'30–35','3–4']];
 const STR=[['st_quad','الرجل اليمين'],['st_quad','الرجل الشمال'],['st_ham','الرجل اليمين'],['st_ham','الرجل الشمال'],['st_calf','الرجل اليمين'],['st_calf','الرجل الشمال'],['st_child',''],['st_chest',''],['st_side','ناحية اليمين'],['st_side','ناحية الشمال']];
 const strSeq=m=>{const s=Math.max(20,Math.round(m*60/STR.length/5)*5);return STR.map(([id,side])=>{const e=EXI[id];return {n:e.n+(side?' · '+side:''),en:e.en,t:'اثبت '+s+' ثانية واتنفس ببطء. ماتشدش لحد الوجع.',s,k:'cool',a:e.a,id}})};
-const A_=w=>[['tm',5,'2.5','إحماء'],['ex','chairsq',2,'10',w===1?'من غير دمبل في أول أسبوع':'من غير دمبل، أو بدمبل خفيف قدام صدرك'],['ex','fpress',2,'10','5 كجم لكل إيد لو الوزن مريح'],['ex','row',2,'10 لكل دراع','5 كجم كبداية، وإيدك على كرسي ثابت',60],['ex','sp',2,'10','5 كجم لكل إيد لو تقدر تتحكم فيه'],['ex','curl',2,'10','5 كجم لكل إيد'],['tm',5,'3','مشي'],['tm',2,'2.5','تهدئة']];
+const A_=(w,tail)=>[['tm',5,'2.5','إحماء'],['ex','chairsq',2,'10',w===1?'من غير دمبل في أول أسبوع':'من غير دمبل، أو بدمبل خفيف قدام صدرك'],['ex','fpress',2,'10','5 كجم لكل إيد لو الوزن مريح'],['ex','row',2,'10 لكل دراع','5 كجم كبداية، وإيدك على كرسي ثابت',60],['ex','sp',2,'8–10','من غير وزن في الأول، أو 5 كجم لو سهل وتقدر تتحكم فيه'],['ex','curl',2,'10','5 كجم أو أخف، من غير ما جسمك يتأرجح'],tail||['tm',10,'2.5–3','مشي']];
 const sp1=w=>w===1?'3':WALK[w-1][2];
 const DAYS={
- 5:{n:'الجمعة',f:'جسم كامل A',items:A_},
- 6:{n:'السبت',f:'مشي على التريدميل',items:w=>[['tm',5,'2.5','إحماء'],['tm',WALK[w-1][0],sp1(w),'مشي'],['tm',5,'2.5','تهدئة'],['st',10]]},
- 0:{n:'الأحد',f:'جسم كامل B',items:w=>[['tm',5,'2.5','إحماء'],['ex','rdl',2,'10','5 كجم لكل إيد'],['ex','ipush',2,'8','جسمك خط مستقيم'],['ex','bor',2,'10','5 كجم لكل إيد'],['ex','lat',2,'10','ابدأ بوزن خفيف جدًا'],['ex','calfr',2,'12','من غير دمبل'],['st',5]]},
- 1:{n:'الاثنين',f:'مشي وبطن وعقلة',items:w=>[['tm',Math.max(20,WALK[w-1][0]),sp1(w),'مشي'],['ex','bcrunch',2,'10','بزاوية بسيطة ومريحة'],['ex','deadbug',2,'8 لكل ناحية','ببطء وضهرك لازق في الأرض',60],['ex','hang',2,w<3?'10–15 ث':'15–25 ث','خلي البنش تحتك علشان تطلع وتنزل بسهولة',w<3?15:25]].concat(w>=3?[['ex','kneeR',2,'6–8','ركبة ركبة لو الاتنين مع بعض صعب',40]]:[])},
- 2:{n:'الثلاثاء',f:'جسم كامل A',items:A_,note:'كرّر تمارين الجمعة بنفس الأوزان والعدّات، بشرط تكون ارتحت من التمرين اللي فات.'},
- 3:{n:'الأربعاء',f:'مشي خفيف',items:w=>[['tm',Math.max(20,WALK[w-1][0]-5),'2.5–3','مشي مريح'],['st',10]]},
+ 5:{n:'الجمعة',f:'جسم كامل A',items:w=>A_(w),note:'ابدأ بإحماء 5 دقايق. أول أسبوعين مجموعتين بس لكل تمرين، والمدة حوالي 35–45 دقيقة. ماتحاولش تخلّص بسرعة.'},
+ 6:{n:'السبت',f:'مشي على التريدميل',items:w=>[['tm',5,'2.5','إحماء'],['tm',WALK[w-1][0],sp1(w),'مشي'],['tm',5,'2.5','تهدئة'],['st',10]],note:'ميل التريدميل صفر. السرعة تسمحلك تتكلم من غير لهاث. لو حسيت بإجهاد، قلل الوقت أو السرعة.'},
+ 0:{n:'الأحد',f:'جسم كامل B',items:w=>[['tm',5,'2.5','إحماء'],['ex','rdl',2,'10','من غير وزن في الأول للتعلم، أو 5 كجم لكل إيد'],['ex','ipush',2,'8','إيدك على سطح ثابت مرتفع وجسمك خط مستقيم'],['ex','bor',2,'10','5 كجم لكل إيد، أو إيد واحدة مسنودة لو الانحناء بيتعب'],['ex','lat',2,'10','من غير دمبل أو أخف وزن موجود'],['ex','calfr',2,'12','وزن جسمك، وإيدك على حاجة ثابتة'],['tm',5,'2.5–3','تهدئة'],['st',5]],note:'لو عضلاتك لسه تعبانة من الجمعة، خفف العدّات أو اكتفي بمشي خفيف.'},
+ 1:{n:'الاثنين',f:'مشي وبطن وعقلة',items:w=>[['tm',Math.max(20,WALK[w-1][0]),sp1(w),'مشي'],['ex','bcrunch',2,'10','بزاوية بسيطة ومريحة'],['ex','deadbug',2,'8 لكل ناحية','ببطء وضهرك لازق في الأرض',60],['ex','hang',2,w<3?'10–15 ث':'15–25 ث','خلي البنش تحتك علشان تطلع وتنزل بسهولة',w<3?15:25]].concat(w>=3?[['ex','kneeR',2,'6–8','ركبة ركبة لو الاتنين مع بعض صعب',40]]:[]),note:'وقّف تمرين البطن لو سبب ألم في الضهر، وماتستخدمش زاوية البنش العالية.'},
+ 2:{n:'الثلاثاء',f:'جسم كامل A',items:w=>A_(w,['tm',7,'2.5–3','مشي خفيف']),note:'كرّر تمارين الجمعة بنفس الوزن أو بوزن أخف لو لسه مارتحتش. ماتزودش أوزان في الأسبوع الأول حتى لو حاسس إن عندك طاقة.'},
+ 3:{n:'الأربعاء',f:'مشي خفيف',items:w=>[['tm',Math.max(20,WALK[w-1][0]),'2.5–3','مشي مريح'],['st',10]],note:'اليوم ده للحركة والاستمرار مش لاستنزاف طاقتك. لو مرهق، خد راحة كاملة بدل ما تجبر نفسك.'},
  4:{n:'الخميس',f:'راحة',rest:1}
 };
 const ORDER=[5,6,0,1,2,3,4];
@@ -412,7 +435,7 @@ function drawToday(){
   const nEx=its.filter(x=>x[0]==='ex').length;
   $('hP').innerHTML=D.rest?'<span>نوم كويس واستشفاء</span>':`<span>${esc(minTxt(mins(q)))}</span>`+(nEx?`<span>${nEx} تمارين</span>`:'')+(its.some(x=>x[0]==='tm')?'<span>تريدميل</span>':'');
   $('start').textContent=D.rest?'إطالات خفيفة (اختياري)':'ابدأ التمرين';
-  $('tList').innerHTML=D.rest?'<li class="muted" style="padding:8px">النهارده راحة من المقاومة والكارديو. لو حابب، اعمل إطالات خفيفة 5 دقايق.</li>'+[...new Set(STR.map(x=>x[0]))].map(id=>{const e=EXI[id];return `<li><button class="row" data-x="${id}"><div class="th">${figStatic(e.a,.5)}</div><div><b>${esc(e.n)}</b><small>اختياري</small></div></button></li>`}).join(''):its.map(it=>{
+  $('tList').innerHTML=D.rest?'<li class="muted" style="padding:8px">النهارده راحة من المقاومة والكارديو. نام 7–9 ساعات، كل وجبات منتظمة فيها بروتين وخضار، واشرب مية. المشي الخفيف والإطالات اختياري لو حاسس بالراحة.</li>'+[...new Set(STR.map(x=>x[0]))].map(id=>{const e=EXI[id];return `<li><button class="row" data-x="${id}"><div class="th">${figStatic(e.a,.5)}</div><div><b>${esc(e.n)}</b><small>اختياري</small></div></button></li>`}).join(''):its.map(it=>{
     if(it[0]==='tm')return `<li><div class="row" style="cursor:default"><div class="th">${figStatic('walk',.25)}</div><div><b>${esc(it[3])} على التريدميل</b><small>${esc(minTxt(it[1]))} · ${esc(it[2])} كم/س</small></div></div></li>`;
     if(it[0]==='st'){const sec=Math.max(20,Math.round(it[1]*60/STR.length/5)*5);return `<li class="muted" style="padding:4px 6px;font-size:14px;font-weight:600">إطالات ${esc(minTxt(it[1]))} · كل إطالة ${sec} ثانية</li>`+[...new Set(STR.map(x=>x[0]))].map(id=>{const e=EXI[id];return `<li><button class="row" data-x="${id}"><div class="th">${figStatic(e.a,.5)}</div><div><b>${esc(e.n)}</b><small>${STR.filter(x=>x[0]===id).length>1?'لكل ناحية':'مرة واحدة'}</small></div><span class="tag">${esc(musTxt(e.a))}</span></button></li>`}).join('')}
     const e=EXI[it[1]];return `<li><button class="row" data-x="${e.id}"><div class="th">${figStatic(e.a,.3)}</div><div><b>${esc(e.n)}</b><small>${esc(it[2]+' × '+it[3])} · ${esc(it[4])}</small></div><span class="tag">${esc(musTxt(e.a))}</span></button></li>`}).join('');
